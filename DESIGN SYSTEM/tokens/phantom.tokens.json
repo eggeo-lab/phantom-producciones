@@ -1,0 +1,190 @@
+{
+  "$description": "Phantom Producciones. Generado desde WEBSITE/src/styles/tokens.css",
+  "color": {
+    "brick": {
+      "$value": "#ac281c",
+      "$type": "color"
+    },
+    "sky": {
+      "$value": "#3f88bb",
+      "$type": "color"
+    },
+    "blue": {
+      "$value": "#275a93",
+      "$type": "color"
+    },
+    "flame": {
+      "$value": "#fe4101",
+      "$type": "color"
+    },
+    "ink": {
+      "$value": "#000000",
+      "$type": "color"
+    },
+    "star": {
+      "$value": "#c1272d",
+      "$type": "color"
+    },
+    "paper": {
+      "$value": "#f4f3ef",
+      "$type": "color"
+    }
+  },
+  "semantic": {
+    "$type": "color",
+    "fondo-principal": {
+      "$value": "{color.ink}"
+    },
+    "texto-principal": {
+      "$value": "{color.paper}"
+    },
+    "accion": {
+      "$value": "{color.flame}"
+    },
+    "sobre-accion": {
+      "$value": "{color.ink}"
+    },
+    "estado-a": {
+      "$value": "{color.ink}"
+    },
+    "estado-b": {
+      "$value": "{color.flame}"
+    },
+    "reproducir": {
+      "$value": "{color.star}"
+    },
+    "foco": {
+      "$value": "{color.paper}"
+    },
+    "error-fondo": {
+      "$value": "{color.ink}"
+    },
+    "error-texto": {
+      "$value": "{color.paper}"
+    }
+  },
+  "font": {
+    "display": {
+      "$value": [
+        "Anton",
+        "Impact",
+        "sans-serif"
+      ],
+      "$type": "fontFamily"
+    },
+    "text": {
+      "$value": [
+        "Archivo",
+        "Arial",
+        "sans-serif"
+      ],
+      "$type": "fontFamily"
+    }
+  },
+  "size": {
+    "h1": {
+      "$value": "clamp(3.5rem, 12.2vw, 13.5rem)",
+      "$type": "dimension"
+    },
+    "h2": {
+      "$value": "clamp(2.75rem, 7.4vw, 8rem)",
+      "$type": "dimension"
+    },
+    "h3": {
+      "$value": "clamp(1.75rem, 3.1vw, 3.25rem)",
+      "$type": "dimension"
+    },
+    "lead": {
+      "$value": "clamp(1.1875rem, 1.75vw, 1.625rem)",
+      "$type": "dimension"
+    },
+    "body": {
+      "$value": "clamp(1.0625rem, 1.15vw, 1.1875rem)",
+      "$type": "dimension"
+    },
+    "small": {
+      "$value": "0.9375rem",
+      "$type": "dimension"
+    }
+  },
+  "layout": {
+    "gut": {
+      "$value": "clamp(1.25rem, 4vw, 3.5rem)",
+      "$type": "dimension"
+    },
+    "col-gap": {
+      "$value": "clamp(1rem, 2vw, 2rem)",
+      "$type": "dimension"
+    },
+    "section": {
+      "$value": "clamp(6rem, 13vw, 13rem)",
+      "$type": "dimension"
+    },
+    "max": {
+      "$value": "112rem",
+      "$type": "dimension"
+    }
+  },
+  "breakpoint": {
+    "sm": {
+      "$value": "30rem",
+      "$type": "dimension"
+    },
+    "md": {
+      "$value": "47.5625rem",
+      "$type": "dimension"
+    },
+    "lg": {
+      "$value": "64rem",
+      "$type": "dimension"
+    },
+    "xl": {
+      "$value": "90rem",
+      "$type": "dimension"
+    }
+  },
+  "halftone": {
+    "dot": {
+      "$value": "14px",
+      "$type": "dimension"
+    }
+  },
+  "motion": {
+    "duration": {
+      "fast": {
+        "$value": "180ms",
+        "$type": "duration"
+      },
+      "mid": {
+        "$value": "420ms",
+        "$type": "duration"
+      },
+      "slow": {
+        "$value": "900ms",
+        "$type": "duration"
+      }
+    },
+    "ease": {
+      "out": {
+        "$value": [
+          null,
+          0.16,
+          1,
+          0.3,
+          1
+        ],
+        "$type": "cubicBezier"
+      },
+      "in-out": {
+        "$value": [
+          null,
+          0.83,
+          0,
+          0.17,
+          1
+        ],
+        "$type": "cubicBezier"
+      }
+    }
+  }
+}
