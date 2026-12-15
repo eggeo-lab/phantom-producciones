@@ -21,7 +21,7 @@ Navegadores: Chromium de escritorio, Chromium emulando un Pixel 7, WebKit emulan
 ## Qué cubren las pruebas
 
 - **Navegación:** menú, anclas, cambio de idioma, entrada según el idioma del navegador, 404 y privacidad.
-- **Audio (local):** A y B sincronizados, un solo reproductor a la vez, búsqueda, volumen y error de carga.
+- **Audio (local):** nada suena ni se descarga sin una acción, A y B conservan la posición, suena un solo reproductor a la vez y la posición se controla con teclado.
 - **Sin audio:** el comparador avisa que faltan los extractos y mantiene las formas de onda.
 - **Formulario:** validación, modo de prueba sin envíos, y error de servicio sin falsa confirmación. La versión de producción se probó con Formspree simulado.
 - **Accesibilidad:** axe con las reglas WCAG 2.2 AA, teclado, foco y movimiento reducido.
@@ -51,6 +51,7 @@ El SEO da 63 porque la versión de revisión bloquea la indexación a propósito
 ## Sin probar
 
 - Teléfonos físicos: iPhone y Android se emularon.
+- Prueba automática del volumen y del aviso de error de carga del audio.
 - Lectores de pantalla (VoiceOver, NVDA).
 - Envío real a Formspree: requiere avisar al cliente.
 - Revisión visual completa a 768, 1024 y 1920 px. En esos anchos se revisó la portada y se midió el desborde.
