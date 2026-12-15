@@ -4,6 +4,7 @@ import { Hero } from "@/components/Hero";
 import { Listen, Mini } from "@/components/Listen";
 import { Motion } from "@/components/Motion";
 import { Contact, Faq, Footer, Manifesto, Process, Services, Team, Works } from "@/components/Sections";
+import { WhatsApp } from "@/components/WhatsApp";
 import { getDictionary, type Locale } from "@/i18n";
 import { jsonLd, pageMetadata } from "@/lib/seo";
 
@@ -29,6 +30,7 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
       </main>
       <Footer t={t} lang={lang} />
       <Mini t={t} />
+      <WhatsApp label={`${t.a11y.whatsapp} (${t.a11y.newTab})`} />
       <Motion />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(lang)).replace(/</g, "\\u003c") }} />
     </>
