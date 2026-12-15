@@ -24,6 +24,7 @@ export const es = {
     lead: "Transformamos tus ideas en producciones con instrumentación real y criterio musical.",
     cta: "Escucha y asesoría gratis",
     listen: "Escuchá el antes y el después",
+    compare: "Compará el antes y el después",
     place: "Córdoba, Argentina. Trabajo remoto.",
     shots: { santiago: "Santiago, mezcla y mastering", colo: "Colo, baterías", joaquin: "Joaquín, producción y teclados" },
     pause: "Pausar las imágenes",

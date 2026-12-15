@@ -26,6 +26,7 @@ export const en: Dictionary = {
     lead: "We turn your ideas into finished productions, with real instruments and musical judgment.",
     cta: "Get a free demo review",
     listen: "Hear the before and after",
+    compare: "Compare before and after",
     place: "Córdoba, Argentina. Working remotely.",
     shots: { santiago: "Santiago, mixing and mastering", colo: "Colo, drums", joaquin: "Joaquín, production and keys" },
     pause: "Pause the images",
