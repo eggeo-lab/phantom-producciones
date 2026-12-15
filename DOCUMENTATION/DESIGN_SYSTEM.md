@@ -47,6 +47,7 @@ Contenido máximo de 112 rem, márgenes de 20 a 56 px, doce columnas donde hace 
 | Idioma | `LangSwitch.tsx` | Mantiene la sección y recuerda la elección |
 | Comparador A/B | `Listen.tsx` | Negro para la maqueta, naranja para la producción. Estados: en espera, cargando, sonando, en pausa, error |
 | Mini reproductor | `Mini` en `Listen.tsx` | Aparece si algo suena y el comparador no se ve |
+| WhatsApp flotante | `WhatsApp.tsx` | Aparece al dejar la portada y se retira en contacto y pie. En el celular se apila sobre el mini reproductor |
 | Lámina | `Print.tsx` | El espectro real de cada canción |
 | Borde | `Edge` en `ui.tsx` | Paso de un campo a otro |
 | Formulario | `Form.tsx` | Línea de 2 px que crece a 6 al enfocar. Error en texto sobre negro |
