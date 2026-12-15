@@ -21,20 +21,15 @@ Para probar la URL publicada: `SITE_URL=https://eggeo-lab.github.io/phantom-prod
 
 Para volver atrás, revertir el commit en `main`.
 
-## Activar el audio
+## Retirar el audio
 
-Los ocho extractos están en el equipo de EGGEO, en `WEBSITE/public/media/audio`, y fuera de git. Con la autorización de los artistas:
-
-1. Borrar de `.gitignore` la línea `/WEBSITE/public/media/audio/*.mp3`.
-2. Subir los ocho MP3 a esa misma carpeta en `main`.
-
-No hay que tocar el código: la compilación detecta los archivos, habilita los reproductores y corre sus pruebas.
+Si hay que bajar los extractos, borrar los MP3 de `WEBSITE/public/media/audio` en `main`. No hay que tocar el código: la compilación detecta que faltan, apaga los reproductores y el comparador lo avisa. Los archivos siguen en el historial de git hasta que se reescriba.
 
 ## Producción en Cloudflare Pages
 
 Requiere la aprobación explícita del cliente.
 
-1. Confirmar los puntos pendientes de contenido y activar el audio, si está autorizado.
+1. Confirmar los puntos pendientes de contenido y qué parte de cada canción suena.
 2. En Cloudflare, crear un proyecto de Pages conectado a este repositorio. Directorio raíz `WEBSITE`, comando `npm run build`, salida `out`, Node 24.
 3. Cargar las variables de la columna Producción. Agregar `NEXT_PUBLIC_GA_ID` y `NEXT_PUBLIC_GSC_VERIFICATION` solo si el cliente entrega los identificadores.
 4. Abrir la URL temporal de Cloudflare y recorrer el sitio en los dos idiomas.
