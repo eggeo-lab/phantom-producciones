@@ -1,0 +1,25 @@
+# Phantom Producciones
+
+Sitio bilingüe y sistema de diseño. El código vive en `WEBSITE/`; los originales del cliente, en `BRAND/` y `ASSETS/` (solo lectura, fuera de git).
+
+## Reglas
+
+- El logo no se altera. Sobre fondos oscuros va siempre sobre papel.
+- No inventar testimonios, artistas, precios, métricas, equipamiento ni servicios. Los textos salen de los documentos del cliente y de su web anterior.
+- Nada de WAV, masters ni documentos del cliente en el repositorio. Solo se publican los extractos de `WEBSITE/public/media/audio`.
+- El formulario real solo funciona con `NEXT_PUBLIC_SITE_ENV=production` y `NEXT_PUBLIC_FORM_MODE=live`. No enviar pruebas al cliente: los tests simulan Formspree.
+- No conectar `phantomprod.com.ar`, no tocar DNS y no activar indexación sin aprobación explícita del cliente.
+
+## Dónde está cada cosa
+
+- Tokens: `src/styles/tokens.css` es la única fuente. `npm run assets:system` regenera `DESIGN SYSTEM/tokens`.
+- Textos: `src/i18n/es.ts` define el tipo `Dictionary`; `en.ts` no compila si le falta una clave.
+- Canciones, enlaces y contacto: `src/data/site.ts`.
+- Audio: `src/lib/audio-engine.ts` es una única instancia. Todo reproductor pasa por ahí.
+- Trama de puntos: `src/lib/halftone.ts`. Siempre dibuja datos reales.
+- Animación: `src/components/Motion.tsx` lee atributos `data-lines`, `data-ink`, `data-wipe` y `data-clip`. No usar `once: true` en ScrollTrigger: rompe el refresco al cargar con ancla.
+- Entornos, SEO y rutas: `src/lib/env.ts` y `src/lib/seo.ts`. Usar `asset()` para todo archivo de `public/`.
+
+## Antes de entregar
+
+`cd WEBSITE && npm run check`. Después, mirar el sitio a 390 y 1440 px en los dos idiomas.
