@@ -2,7 +2,7 @@
 export const CONTACT = {
   email: "phantomprod.ar@gmail.com",
   instagram: { handle: "@phantomprod.ar", url: "https://www.instagram.com/phantomprod.ar/" },
-  // El documento trae +54 3571 690686. WhatsApp exige el 9 para celulares argentinos en enlaces wa.me.
+  // Número confirmado: +54 9 3571 69-0686. WhatsApp exige el 9 para celulares argentinos en enlaces wa.me.
   whatsapp: { label: "+54 3571 690686", url: "https://wa.me/5493571690686" },
   city: "Córdoba",
 } as const;
