@@ -16,6 +16,7 @@ export const es = {
     openMenu: "Abrir menú",
     closeMenu: "Cerrar menú",
     newTab: "se abre en una pestaña nueva",
+    whatsapp: "Escribinos por WhatsApp",
   },
   nav: { manifiesto: "Manifiesto", escucha: "Escuchá", trabajos: "Trabajos", servicios: "Servicios", proceso: "Proceso", equipo: "Equipo", faq: "Preguntas", contacto: "Contacto", cta: "Asesoría gratis", menu: "Menú", close: "Cerrar" },
   hero: {

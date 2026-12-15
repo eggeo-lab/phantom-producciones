@@ -18,6 +18,7 @@ export const en: Dictionary = {
     openMenu: "Open menu",
     closeMenu: "Close menu",
     newTab: "opens in a new tab",
+    whatsapp: "Message us on WhatsApp",
   },
   nav: { manifiesto: "Manifesto", escucha: "Listen", trabajos: "Work", servicios: "Services", proceso: "Process", equipo: "Team", faq: "FAQ", contacto: "Contact", cta: "Free consultation", menu: "Menu", close: "Close" },
   hero: {
