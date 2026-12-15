@@ -2,7 +2,7 @@
 
 Sitio web bilingüe (español e inglés) y sistema de diseño de Phantom Producciones, productora musical de Córdoba, Argentina. Diseño y desarrollo: EGGEO.
 
-Esta es una **versión de revisión**. No se indexa, no mide visitas y el formulario funciona en modo de prueba.
+Esta es una **versión de revisión**. No se indexa, no mide visitas y el formulario funciona en modo de prueba. Los extractos de audio no están publicados: faltan las autorizaciones. El comparador lo avisa y muestra las formas de onda reales.
 
 ## Empezar
 

@@ -6,7 +6,7 @@ Sitio bilingüe y sistema de diseño. El código vive en `WEBSITE/`; los origina
 
 - El logo no se altera. Sobre fondos oscuros va siempre sobre papel.
 - No inventar testimonios, artistas, precios, métricas, equipamiento ni servicios. Los textos salen de los documentos del cliente y de su web anterior.
-- Nada de WAV, masters ni documentos del cliente en el repositorio. Solo se publican los extractos de `WEBSITE/public/media/audio`.
+- Nada de WAV, masters ni documentos del cliente en el repositorio. Los extractos de `WEBSITE/public/media/audio` están en `.gitignore`: se publican solo con autorización. Sin ellos, `AUDIO_READY` es falso y el comparador avisa.
 - El formulario real solo funciona con `NEXT_PUBLIC_SITE_ENV=production` y `NEXT_PUBLIC_FORM_MODE=live`. No enviar pruebas al cliente: los tests simulan Formspree.
 - No conectar `phantomprod.com.ar`, no tocar DNS y no activar indexación sin aprobación explícita del cliente.
 
