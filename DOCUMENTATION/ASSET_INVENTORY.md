@@ -37,7 +37,7 @@ Ocho WAV: cuatro canciones, maqueta y producción final de cada una. Cada par co
 | En la ciudad | Lavanda Ámbar | 112,0 s | 0,4499 s | −17,3 LUFS |
 | Entendeme | Lavanda Ámbar | 110,0 s | 0,0152 s | −17,3 LUFS |
 
-Se publican 40 segundos por versión en MP3 de 192 kbps (0,96 MB cada uno). El volumen se iguala solo con ganancia, sin limitador. Los pares ya codificados quedan alineados a menos de 2 ms. Se descargan recién cuando alguien toca reproducir.
+Los extractos **no están en el repositorio ni en la versión publicada**: esperan autorización. En el equipo de EGGEO hay 40 segundos por versión en MP3 de 192 kbps (0,96 MB cada uno). El volumen se iguala solo con ganancia, sin limitador. Los pares ya codificados quedan alineados a menos de 2 ms. Se descargan recién cuando alguien toca reproducir.
 
 Las formas de onda y las láminas (`src/data/audio.json`) se calculan sobre esos mismos audios.
 
@@ -51,6 +51,7 @@ Las formas de onda y las láminas (`src/data/audio.json`) se calculan sobre esos
 ## Qué queda fuera del repositorio
 
 - WAV originales y cualquier versión completa de las canciones.
+- Extractos de 40 segundos, hasta tener la autorización. Cómo sumarlos: ver [Publicación](DEPLOYMENT.md#activar-el-audio).
 - Fotografías y logo en alta resolución.
 - Documentos de Word del cliente.
 - Portadas de los lanzamientos: no fueron entregadas. En su lugar, cada canción tiene una lámina generada con su audio.
