@@ -40,6 +40,11 @@
 .mini__ab button { font-family: var(--font-display); border-left: 2px solid var(--color-paper); }
 .mini__ab button[aria-pressed="true"] { background: var(--color-paper); color: var(--color-ink); }
 
+/* WhatsApp flotante: comparte altura con el mini reproductor. En pantallas chicas se apila encima de él */
+.wa { position: fixed; z-index: 30; right: var(--edge); bottom: calc(1rem + env(safe-area-inset-bottom)); width: 3.5rem; height: 3.5rem; padding: 0; justify-content: center; font-size: 2rem; box-shadow: 0 0 0 2px var(--color-ink); transform: translateY(150%); visibility: hidden; transition: transform var(--t-mid) var(--ease-out), visibility var(--t-mid), color var(--t-mid) var(--ease-out); }
+.wa[data-on="true"] { transform: none; visibility: visible; }
+@media (max-width: 47.5rem) { .mini[data-on="true"] ~ .wa[data-on="true"] { transform: translateY(-4.5rem); } }
+
 /* Footer */
 .foot { position: relative; background: var(--color-paper); color: var(--color-ink); }
 .foot__grid { display: grid; grid-template-columns: 5fr 3fr 4fr; gap: clamp(2rem, 5vw, 5rem) var(--col-gap); padding-block: clamp(4rem, 8vw, 8rem) 2rem; }
