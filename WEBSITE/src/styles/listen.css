@@ -1,0 +1,58 @@
+/* Comparador: A es papel sobre negro; B imprime el campo completo en naranja */
+.listen { --fg: var(--color-paper); --ground: var(--color-ink); background: var(--color-ink); color: var(--fg); padding-block: clamp(4rem, 7vw, 7rem) clamp(7rem, 11vw, 11rem); transition: color 0.3s 0.08s linear; isolation: isolate; }
+.listen[data-version="b"] { --fg: var(--color-ink); --ground: var(--color-flame); }
+.listen > .edge { transition: color 0.5s; }
+.listen__flood { position: absolute; inset: 0; z-index: -1; --r: -1px; background-image: radial-gradient(circle, var(--color-flame) var(--r), transparent calc(var(--r) + 0.7px)), radial-gradient(circle, var(--color-flame) var(--r), transparent calc(var(--r) + 0.7px)); background-size: 20px 20px; background-position: 0 0, 10px 10px; transition: --r 0.55s cubic-bezier(0.3, 0, 0.3, 1); }
+.listen[data-version="b"] .listen__flood { --r: 11.5px; }
+.listen__head { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 2rem var(--col-gap); align-items: end; }
+.listen__title { font-size: clamp(2.5rem, 9.1vw, 10.8rem); white-space: nowrap; }
+.listen__title span { display: block; transition: -webkit-text-fill-color 0.35s; -webkit-text-stroke: 0.012em currentColor; }
+.listen__title span[data-on="false"] { -webkit-text-fill-color: transparent; }
+.listen__stage { margin-top: clamp(2.5rem, 3.5vw, 3.5rem); }
+.listen__now { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1.25rem; }
+.listen__song { font-family: var(--font-display); font-size: var(--fs-h3); line-height: 1.1; }
+.listen__artist { font-size: var(--fs-lead); }
+.listen__wave { position: relative; height: clamp(11rem, 25vw, 23rem); margin-block: 0.5rem 1rem; }
+.wave { position: absolute; inset: 0; width: 100%; height: 100%; }
+.listen__head-line { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1px; background: currentColor; pointer-events: none; }
+.listen__seek { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+.listen__wave:has(.listen__seek:focus-visible) { outline: 3px solid; outline-offset: -3px; }
+.listen__controls { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 1rem clamp(1rem, 3vw, 3rem); }
+.playstar { position: relative; width: clamp(7rem, 11vw, 11rem); background: none; border: 0; display: grid; place-items: center; margin-block: -3.5rem -1rem; margin-left: -0.75rem; z-index: 2; color: var(--color-paper); font-size: clamp(2rem, 2.6vw, 2.75rem); }
+.playstar .starburst { grid-area: 1 / 1; width: 100%; transition: rotate 0.9s var(--ease-out), scale 0.5s var(--ease-out), background 0.3s; }
+.playstar svg { grid-area: 1 / 1; position: relative; translate: 6% 18%; }
+.listen[data-version="b"] .playstar { --star-color: var(--color-ink); }
+.playstar:disabled { cursor: not-allowed; } .playstar:disabled svg { opacity: 0; }
+.playstar:not(:disabled):hover .starburst { rotate: 40deg; scale: 1.06; }
+.playstar[data-state="playing"] .starburst { rotate: 80deg; scale: 1.1; }
+.ab { display: grid; grid-template-columns: 1fr 1fr; max-width: 44rem; box-shadow: inset 0 0 0 2px currentColor; }
+.ab button { display: flex; align-items: center; gap: 0.75rem; min-height: 4.75rem; padding: 0.5rem 1.25rem; background: none; border: 0; text-align: left; font-weight: 650; font-size: 1.125rem; line-height: 1.15; transition: background 0.25s, color 0.25s; }
+.ab b { font-family: var(--font-display); font-weight: 400; font-size: 2.75rem; line-height: 1; }
+.ab button[aria-pressed="true"] { background: var(--fg); color: var(--color-ink); }
+.listen[data-version="b"] .ab button[aria-pressed="true"] { color: var(--color-flame); }
+.ab button:focus-visible { outline-offset: -8px; }
+.listen__time { font-weight: 600; white-space: nowrap; }
+.vol { display: grid; gap: 0.1rem; font-weight: 600; font-size: var(--fs-small); width: 8rem; }
+.vol input { appearance: none; width: 100%; height: 1.75rem; background: linear-gradient(currentColor, currentColor) 0 50% / var(--fill) 6px no-repeat, linear-gradient(currentColor, currentColor) 0 50% / 100% 2px no-repeat; color: inherit; cursor: pointer; }
+.vol input::-webkit-slider-thumb { appearance: none; width: 0.75rem; height: 1.5rem; background: currentColor; }
+.vol input::-moz-range-thumb { border: 0; border-radius: 0; width: 0.75rem; height: 1.5rem; background: currentColor; }
+.listen__status { margin-top: 1.25rem; font-size: var(--fs-lead); min-height: 1.4em; }
+.listen__foot { margin-top: clamp(3rem, 6vw, 6rem); display: grid; gap: 2rem; }
+.cases { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 2px solid; }
+.cases button { display: grid; align-content: start; gap: 0.3rem; padding: 1rem 1rem 1.25rem 0; background: none; border: 0; text-align: left; position: relative; }
+.cases button::before { content: ""; position: absolute; left: 0; right: 1rem; top: -2px; height: 10px; background: currentColor; transform: scaleX(0); transform-origin: 0 0; transition: transform var(--t-mid) var(--ease-out); }
+.cases button[aria-pressed="true"]::before { transform: none; }
+.cases button:hover:not([aria-pressed="true"])::before { transform: scaleX(0.3); }
+.cases span { font-family: var(--font-display); font-size: clamp(1.5rem, 2.3vw, 2.5rem); line-height: 1.1; }
+.cases small { font-size: 1rem; }
+.listen__status b { font-weight: 650; }
+.listen__fair { max-width: 52ch; }
+@media (max-width: 63.99rem) {
+  .listen__controls { grid-template-columns: auto 1fr auto; } .ab { grid-column: 1 / -1; grid-row: 1; max-width: none; } .playstar { margin-block: -0.5rem; } .listen__time { justify-self: start; }
+  .cases { grid-template-columns: 1fr 1fr; } .cases button { padding-bottom: 1.5rem; }
+}
+@media (max-width: 47.5rem) {
+  .listen__head { grid-template-columns: 1fr; } .listen__title { font-size: 12.6vw; } [lang="en"] .listen__title { font-size: 11.2vw; }
+  .listen__wave { height: 13rem; } .ab button { padding-inline: 0.75rem; gap: 0.6rem; font-size: 1rem; min-height: 4.25rem; } .ab b { font-size: 2.25rem; }
+  .playstar { width: clamp(6.25rem, 30vw, 7.5rem); } .vol { width: clamp(4.75rem, 25vw, 6.5rem); } .listen__controls { column-gap: 0.9rem; }
+}

@@ -1,0 +1,39 @@
+.contact { background: var(--color-brick); padding-block: clamp(4rem, 9vw, 9rem) var(--section); }
+.contact__grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(2.5rem, 6vw, 6rem) var(--col-gap); }
+.contact__title { grid-column: 1 / -1; }
+.contact__side { grid-column: 1 / span 4; display: grid; gap: 1.25rem; align-content: start; }
+.contact__direct { display: grid; gap: 0.25rem; justify-items: start; margin-top: 1.5rem; }
+.contact__direct .link { overflow-wrap: anywhere; }
+.form { scroll-margin-top: 2rem; grid-column: 6 / -1; display: grid; gap: 2.25rem; position: relative; }
+.form__test { background: var(--color-paper); color: var(--color-ink); padding: 0.9rem 1.1rem; }
+.form__test b { font-weight: 750; }
+.form__intro { display: grid; gap: 0.5rem; }
+.form h3 { font-family: var(--font-display); font-size: var(--fs-h3); line-height: 1.08; }
+.form__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem var(--col-gap); }
+.field { display: grid; align-content: start; gap: 0.15rem; }
+.field--service, .field--message, .field--gear { grid-column: 1 / -1; }
+.field label, .field legend { font-weight: 650; }
+.field small { font-weight: 400; font-size: var(--fs-small); }
+.field input:not([type="radio"]), .field textarea { width: 100%; min-height: 3.25rem; padding: 0.5rem 0; background: none; border: 0; border-bottom: 2px solid var(--color-paper); border-radius: 0; color: var(--color-paper); font-size: clamp(1.25rem, 1.8vw, 1.625rem); line-height: 1.35; transition: background-size var(--t-mid) var(--ease-out); background: linear-gradient(var(--color-paper), var(--color-paper)) 0 100% / 0 6px no-repeat; caret-color: var(--color-paper); }
+.field textarea { resize: vertical; field-sizing: content; }
+.field input:not([type="radio"]):focus, .field textarea:focus { outline: none; background-size: 100% 6px; }
+.field__hint { font-size: var(--fs-small); margin-top: 0.35rem; }
+.field__err { justify-self: start; margin-top: 0.4rem; background: var(--color-ink); color: var(--color-paper); padding: 0.25rem 0.6rem; font-weight: 600; font-size: var(--fs-small); }
+.field [aria-invalid] { border-bottom-color: var(--color-ink); }
+.picks { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.75rem; }
+.picks label { position: relative; cursor: pointer; }
+.picks input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.picks span { display: block; padding: 0.5rem 1.1rem 0.6rem; font-family: var(--font-display); font-size: clamp(1.375rem, 2vw, 1.875rem); line-height: 1.25; box-shadow: inset 0 0 0 2px var(--color-paper); transition: background var(--t-fast), color var(--t-fast); font-weight: 400; }
+.picks input:checked + span { background: var(--color-paper); color: var(--color-ink); }
+.picks input:focus-visible + span { outline: 3px solid var(--color-paper); outline-offset: 4px; }
+.picks label:hover input:not(:checked) + span { background: rgb(0 0 0 / 0.25); }
+.form__end { display: grid; grid-template-columns: auto 1fr; gap: 1.25rem 2rem; align-items: center; }
+.form__note { font-size: var(--fs-small); max-width: 52ch; }
+.form__note a, .form__alert a { text-underline-offset: 0.2em; }
+.form__alert:empty { display: none; }
+.form__alert p { background: var(--color-ink); padding: 0.75rem 1rem; font-weight: 600; }
+.form--done { align-content: center; justify-items: start; background: var(--color-ink); padding: clamp(1.5rem, 4vw, 4rem); gap: 1.25rem; min-height: 26rem; }
+.form--done h3 { font-size: var(--fs-h2); } .form--done h3:focus { outline: none; }
+.form--done p { font-size: var(--fs-lead); max-width: 40ch; }
+@media (max-width: 63.99rem) { .contact__side, .form { grid-column: 1 / -1; } .contact__side { grid-template-columns: 1fr 1fr; } .contact__side .contact__direct { margin: 0; grid-column: 2; grid-row: 1 / span 2; } }
+@media (max-width: 47.5rem) { .contact__side { grid-template-columns: 1fr; } .contact__side .contact__direct { grid-column: auto; grid-row: auto; margin-top: 0.75rem; } .form__grid, .form__end { grid-template-columns: 1fr; } .form__end .btn { width: 100%; } .contact__title { font-size: 17.5vw; } .form--done { margin-inline: calc(var(--gut) * -1); padding-inline: var(--gut); } }
