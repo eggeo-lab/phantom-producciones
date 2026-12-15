@@ -1,9 +1,6 @@
 # Originales del cliente: quedan solo en el equipo
 /ASSETS/
 /BRAND/
-# Extractos de audio: se suben solo con autorización. Al tenerla, borrar esta línea.
-/WEBSITE/public/media/audio/*.mp3
-
 # Notas internas con el cliente y capturas
 /DOCUMENTATION/PENDIENTES_CLIENTE.md
 /EXPORTS/
