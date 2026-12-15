@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Phantom Producciones: sistema de diseño</title>
+<link rel="stylesheet" href="tokens/phantom.css">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:var(--color-ink);color:var(--color-paper);font:400 var(--fs-body)/1.5 var(--font-text);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--font-display);font-weight:400;line-height:1.04;letter-spacing:-.005em;text-wrap:balance}
+h1{font-size:var(--fs-h1)}h2{font-size:var(--fs-h2)}h3{font-size:var(--fs-h3);line-height:1.1}
+p{text-wrap:pretty;max-width:62ch}img{display:block;max-width:100%}a{color:inherit}
+section{position:relative;padding:clamp(5rem,9vw,9rem) var(--gut)}
+.in{max-width:var(--max);margin:auto;display:grid;gap:clamp(2rem,4vw,4rem)}
+.lead{font-size:var(--fs-lead);line-height:1.36;max-width:38ch}
+.edge{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:91px;z-index:1}
+.ink{background:var(--color-ink)}.paper{background:var(--color-paper);color:var(--color-ink)}.blue{background:var(--color-blue)}.sky{background:var(--color-sky);color:var(--color-ink)}.brick{background:var(--color-brick)}.flame{background:var(--color-flame);color:var(--color-ink)}
+.tag{background:var(--color-paper);padding:.75rem .6rem .55rem;width:7.5rem;position:absolute;top:0;left:var(--gut)}
+.cover{min-height:max(100svh,62vw);display:grid;align-content:end;overflow:clip;padding-bottom:6rem}
+.cover .win{--w:84vw;position:absolute;right:-10vw;top:-7vw;width:var(--w);aspect-ratio:1840/1150;background:url("../WEBSITE/public/media/photo/eye-santiago-2000.webp") calc(var(--w)*.134) calc(var(--w)*.138)/calc(var(--w)*.814) auto no-repeat #12365e}
+.cover h1{font-size:clamp(3rem,9.2vw,10rem)}
+.cover .win img{width:100%}
+.cover h1,.cover .lead{position:relative}
+.sw{display:grid;grid-template-columns:repeat(7,1fr)}@media(max-width:1100px){.sw{grid-template-columns:repeat(4,1fr)}}
+.sw div{min-height:17rem;padding:1.1rem;display:grid;align-content:end;gap:.15rem}.sw b{font:400 var(--fs-h3)/1.1 var(--font-display)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:.75rem 1rem .75rem 0;border-top:2px solid;vertical-align:top;font-weight:400}th{font-weight:650}
+.scroll{overflow-x:auto}
+.type{display:grid;gap:1.5rem}.type>div{display:grid;grid-template-columns:14rem 1fr;gap:1rem 2rem;border-top:2px solid;padding-top:1rem;align-items:baseline}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--col-gap)}.g2{display:grid;grid-template-columns:1fr 1fr;gap:var(--col-gap) clamp(2rem,5vw,5rem)}
+.plate{padding:0}.plate img{width:100%}.inv{filter:invert(1)}
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:1.1em;min-height:3.5rem;padding:.85rem 1.35rem;font-weight:650;font-size:1.0625rem;border:0;text-decoration:none}
+.row{display:flex;flex-wrap:wrap;gap:1rem;align-items:center}
+.pick{padding:.5rem 1.1rem .6rem;font:400 1.75rem/1.25 var(--font-display);box-shadow:inset 0 0 0 2px}.pick.on{background:var(--color-paper);color:var(--color-ink)}
+.fld{display:grid;gap:.15rem;max-width:28rem}.fld b{font-weight:650}.fld i{font-style:normal;font-size:1.5rem;min-height:3.25rem;padding:.5rem 0;border-bottom:2px solid}.fld.f i{border-bottom-width:6px}.fld em{font-style:normal;justify-self:start;background:var(--color-ink);color:var(--color-paper);padding:.25rem .6rem;font-weight:600;font-size:var(--fs-small);margin-top:.4rem}
+.ease{display:grid;gap:1.25rem}.ease div{border-top:2px solid;padding-top:.75rem}.ease span{display:block;width:4rem;height:4rem;background:var(--color-flame);margin-top:.75rem;transition:transform .9s}.ease:hover span{transform:translateX(min(34vw,32rem))}
+ul{padding-left:1.1rem;display:grid;gap:.5rem}
+/* Plantillas a tamaño real; --z las reduce en pantalla */
+.sheets{display:flex;flex-wrap:wrap;gap:2rem;align-items:start}.sheets>div{zoom:.3}
+.pl{position:relative;overflow:hidden;flex:none}.pl h3{font-size:inherit;line-height:1.02}.pl .tg{position:absolute;background:var(--color-paper);padding:22px 18px 16px}
+.post{width:1080px;height:1350px}.story{width:1080px;height:1920px}.slide{width:1920px;height:1080px}.disc{width:1080px;height:1080px}
+.eye{position:absolute}.eye .ph{position:absolute;inset:0;background-repeat:no-repeat}.eye img{position:relative;width:100%}
+.only .doc{display:none}.only .sheets{display:block}.only .sheets>div{zoom:1;margin:0 0 40px}.only .tpl{padding:0;background:none}
+@media(max-width:760px){.g3,.g2,.type>div{grid-template-columns:1fr}.sheets>div{zoom:.26}.cover .win{--w:150vw;right:-34vw;top:2vw}.sw{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<section class="ink cover doc">
+  <div class="win"><img src="recursos/ojo.png" alt=""></div>
+  <div class="tag"><img src="../WEBSITE/public/media/brand/logo-400.webp" alt="Phantom Prod."></div>
+  <div class="in" style="width:100%;gap:1.5rem"><h1>Mirar desde detrás de la máscara.</h1><p class="lead">Sistema de diseño de Phantom Producciones. Sirve para la web, las redes, las presentaciones y el video.</p></div>
+</section>
+
+<section class="paper doc" data-edge="paper"><div class="in">
+  <h2>El logo no se toca</h2>
+  <div class="g2"><p class="lead">La máscara es negra. Para que se lea sobre fondos oscuros va siempre sobre una etiqueta de papel, pegada al borde superior de la pieza.</p>
+  <ul><li>Archivos originales en BRAND. No se redibujan, no se invierten, no se recolorean.</li><li>Aire mínimo alrededor: la altura de la palabra PROD.</li><li>Ancho mínimo: 88 px en pantalla, 20 mm en impresión.</li><li>La estrella, el ojo y la trama pueden usarse solos como recursos gráficos. No reemplazan al logo.</li></ul></div>
+</div></section>
+
+<section class="ink doc" data-edge="ink"><div class="in">
+  <h2>Siete tintas planas</h2>
+  <div class="sw">
+    <div class="ink" style="box-shadow:inset 0 0 0 2px"><b>Tinta</b>#000000<br>Fondo principal. La sombra.</div>
+    <div class="paper"><b>Papel</b>#F4F3EF<br>Texto, etiquetas, lectura larga.</div>
+    <div class="flame"><b>Llama</b>#FE4101<br>Acción. Estado B del comparador.</div>
+    <div class="brick"><b>Ladrillo</b>#AC281C<br>Contacto. Pack Swan.</div>
+    <div class="blue"><b>Azul</b>#275A93<br>Manifiesto. Luz dentro del ojo.</div>
+    <div class="sky"><b>Cielo</b>#3F88BB<br>Proceso. Pack Winslow.</div>
+    <div style="background:var(--color-star)"><b>Estrella</b>#C1272D<br>Solo para la estrella del logo.</div>
+  </div>
+  <div class="g2"><p>Un campo de color por sección o por pieza, sin degradados ni transparencias. El paso de un campo a otro se hace con la trama.</p>
+  <div class="scroll"><table><tr><th>Combinación</th><th>Contraste</th><th>Uso</th></tr><tr><td>Papel sobre tinta</td><td>18,9</td><td>Todo</td></tr><tr><td>Papel sobre azul</td><td>6,4</td><td>Todo</td></tr><tr><td>Papel sobre ladrillo</td><td>6,2</td><td>Todo</td></tr><tr><td>Tinta sobre llama</td><td>6,0</td><td>Todo</td></tr><tr><td>Tinta sobre cielo</td><td>5,5</td><td>Todo</td></tr><tr><td>Papel sobre cielo</td><td>3,5</td><td>Solo títulos grandes</td></tr><tr><td>Papel sobre llama</td><td>3,2</td><td>Evitar</td></tr></table></div></div>
+</div></section>
+
+<section class="paper doc" data-edge="paper"><div class="in">
+  <h2>Anton grita, Archivo explica</h2>
+  <div class="type">
+    <div><span>Anton, h1<br>interlineado 1,02 a 1,04</span><h1>Tu canción</h1></div>
+    <div><span>Anton, h2</span><h2>Desde las sombras</h2></div>
+    <div><span>Anton, h3<br>interlineado 1,1</span><h3>Grabación de instrumentos reales</h3></div>
+    <div><span>Archivo 400, destacado<br>interlineado 1,36</span><p class="lead">Transformamos tus ideas en producciones con instrumentación real y criterio musical.</p></div>
+    <div><span>Archivo 400, texto<br>interlineado 1,5</span><p>Compartimos los avances online para que los revises desde donde estés.</p></div>
+    <div><span>Archivo 650, interfaz</span><p style="font-weight:650">Quiero este pack</p></div>
+  </div>
+  <p>Anton es la letra del logo. Se usa en frases cortas y siempre en mayúscula inicial: las mayúsculas completas quedan para los nombres de los packs. Para texto seguido, Archivo.</p>
+</div></section>
+
+<section class="flame doc" data-edge="flame"><div class="in">
+  <h2>La trama es el sonido impreso</h2>
+  <p class="lead">Los puntos salen del logo. Nunca decoran: dibujan audio real, marcan el paso entre campos o revelan una foto.</p>
+  <div style="margin-inline:calc(var(--gut) * -1)"><img src="recursos/onda-si-me-das-a-elegir.svg" alt="Forma de onda de Si me das a elegir en puntos negros" style="width:100%"></div>
+  <div class="g3"><div class="plate paper"><img src="recursos/lamina-si-me-das-a-elegir.svg" alt="Espectro de Si me das a elegir"></div><div class="plate blue"><img class="inv" src="recursos/lamina-en-la-ciudad.svg" alt="Espectro de En la ciudad"></div><div class="plate sky"><img src="recursos/lamina-entendeme.svg" alt="Espectro de Entendeme"></div></div>
+  <p>Cada lámina es el espectro de la canción: el tiempo va de izquierda a derecha, los graves abajo y los agudos arriba. Los SVG usan currentColor: cambian de tinta sin editarlos. Para una canción nueva, corré los dos scripts de la web (audio y sistema de diseño).</p>
+</div></section>
+
+<section class="ink doc" data-edge="ink"><div class="in">
+  <h2>Fotos en dos tintas</h2>
+  <div class="g3">
+    <figure><img src="../WEBSITE/public/media/photo/eye-santiago-960.webp" alt="Santiago en duotono azul" style="aspect-ratio:4/5;object-fit:cover;width:100%"><figcaption><h3>Azul</h3>De #12365E a #B4D0E4. Para mirar por el ojo.</figcaption></figure>
+    <figure><img src="../WEBSITE/public/media/photo/santiago-1200.webp" alt="Santiago en rojos" style="aspect-ratio:4/5;object-fit:cover;width:100%"><figcaption><h3>Rojo</h3>Negro, ladrillo, llama y papel. Retratos y escenario.</figcaption></figure>
+    <figure><img src="../WEBSITE/public/media/photo/joaquin-960.webp" alt="Joaquín en azules nocturnos" style="aspect-ratio:4/5;object-fit:cover;width:100%"><figcaption><h3>Noche</h3>Conserva parte del color original. Luces de vivo.</figcaption></figure>
+  </div>
+  <p>Solo fotos reales del equipo y de los artistas. Nada de bancos de imágenes ni de imágenes generadas. Las rampas exactas están en WEBSITE/scripts/build-images.mjs.</p>
+</div></section>
+
+<section class="brick doc" data-edge="brick"><div class="in">
+  <h2>Controles</h2>
+  <div class="row"><span class="btn flame">Acción principal <b>→</b></span><span class="btn ink">Acción en color <b>→</b></span><span class="btn paper">Acción sobre foto</span><span class="btn" style="box-shadow:inset 0 0 0 2px">Secundaria</span><span class="btn ink" style="outline:3px solid;outline-offset:4px">Foco visible</span><span class="btn ink" style="opacity:.6">Enviando</span></div>
+  <div class="row"><span class="pick on">Elegido</span><span class="pick">Disponible</span></div>
+  <div class="g3"><div class="fld"><b>Campo</b><i>Nombre</i></div><div class="fld f"><b>Campo con foco</b><i>Nombre</i></div><div class="fld"><b>Campo con error</b><i style="border-color:#000"></i><em>Decinos tu nombre o el de tu proyecto.</em></div></div>
+  <ul><li>Esquinas rectas, sin sombras ni relieves.</li><li>Al pasar por encima, el botón se imprime: los puntos crecen hasta cubrirlo.</li><li>Alto mínimo 44 px. Foco de 3 px, separado 4 px.</li><li>El error se dice con texto, no solo con color.</li></ul>
+</div></section>
+
+<section class="paper doc" data-edge="paper"><div class="in">
+  <h2>Movimiento</h2>
+  <div class="g2"><div class="ease"><div><b>Entrada y respuesta</b>: 180, 420 o 900 ms, cubic-bezier(0.16, 1, 0.3, 1)<span style="transition-timing-function:var(--ease-out)"></span></div><div><b>Cortes y cambios de plano</b>: 600 a 1150 ms, cubic-bezier(0.83, 0, 0.17, 1)<span style="transition-timing-function:var(--ease-in-out)"></span></div></div>
+  <ul><li>Los títulos suben desde la sombra, línea por línea.</li><li>El ojo parpadea en 190 ms. Cada parpadeo cambia el plano.</li><li>La trama crece de 0 a plano. Nunca aparece con un fundido.</li><li>La cámara avanza por el ojo para pasar de una escena a otra.</li><li>Una sola idea en movimiento por vez.</li><li>Con movimiento reducido, todo queda en su estado final.</li></ul></div>
+</div></section>
+
+<section class="blue tpl" data-edge="blue"><div class="in">
+  <div class="doc" style="display:grid;gap:1.5rem"><h2>Plantillas</h2><p class="lead">Composiciones de base para redes, presentaciones y placas. Los PNG a tamaño real están en EXPORTS/plantillas.</p></div>
+  <div class="sheets">
+    <div><div class="pl post ink" data-plantilla="post-1080x1350">
+      <div class="eye" style="width:1560px;left:-250px;top:-90px;aspect-ratio:1840/1150"><div class="ph" style="background:url('../WEBSITE/public/media/photo/eye-santiago-2000.webp') 209px 215px/1270px auto no-repeat #12365e"></div><img src="recursos/ojo.png" alt=""></div>
+      <div class="tg" style="left:64px;top:0;width:190px"><img src="../WEBSITE/public/media/brand/logo-400.webp" alt=""></div>
+      <img src="recursos/estrella.png" alt="" style="position:absolute;width:290px;right:48px;bottom:96px">
+      <h3 style="position:absolute;left:64px;bottom:150px;font-size:212px">Tu canción,<br>desde las<br>sombras.</h3>
+      <p style="position:absolute;left:64px;bottom:66px;font-size:34px;font-weight:600;max-width:none">@phantomprod.ar</p>
+    </div></div>
+    <div><div class="pl disc flame" data-plantilla="lanzamiento-1080x1080">
+      <img src="recursos/lamina-si-me-das-a-elegir.svg" alt="" style="position:absolute;width:980px;left:130px;top:-40px">
+      <div class="tg" style="left:64px;top:0;width:170px"><img src="../WEBSITE/public/media/brand/logo-400.webp" alt=""></div>
+      <div class="paper" style="position:absolute;left:0;bottom:0;padding:38px 64px 46px"><h3 style="font-size:124px">Si me das a elegir</h3><p style="font-size:38px;font-weight:600">Joaquin Mineti</p></div>
+    </div></div>
+    <div><div class="pl story brick" data-plantilla="historia-1080x1920">
+      <div class="tg" style="left:64px;top:0;width:210px"><img src="../WEBSITE/public/media/brand/logo-400.webp" alt=""></div>
+      <h3 style="position:absolute;left:64px;top:420px;font-size:250px">Contanos<br>tu visión.</h3>
+      <p style="position:absolute;left:64px;top:1010px;font-size:50px;line-height:1.35;max-width:820px">Revisamos tu demo y tu objetivo para proponerte una ruta concreta.</p>
+      <div class="ink" style="position:absolute;left:0;right:0;bottom:0;height:520px"></div><img class="bd" src="recursos/borde.svg" alt="" style="position:absolute;left:0;bottom:519px;width:1920px;max-width:none">
+      <span class="btn flame" style="position:absolute;left:64px;bottom:270px;font-size:50px;padding:34px 48px">Escucha y asesoría gratis</span>
+    </div></div>
+    <div><div class="pl slide sky" data-plantilla="presentacion-1920x1080">
+      <div class="tg" style="left:96px;top:0;width:170px"><img src="../WEBSITE/public/media/brand/logo-400.webp" alt=""></div>
+      <img src="recursos/onda-entendeme.svg" alt="" style="position:absolute;left:0;bottom:90px;width:1920px;max-width:none">
+      <h3 style="position:absolute;left:96px;top:270px;font-size:210px">De la idea al máster.</h3>
+      <p style="position:absolute;left:1140px;top:84px;font-size:38px;line-height:1.35;max-width:660px">Trabajamos 100 % remoto, por etapas.</p>
+    </div></div>
+  </div>
+</div></section>
+<script>
+if (location.search.includes("plantillas")) document.documentElement.classList.add("only");
+const C = { paper: "#f4f3ef", ink: "#000", flame: "#fe4101", brick: "#ac281c", blue: "#275a93", sky: "#3f88bb" };
+document.querySelectorAll("[data-edge]").forEach((s, n) => {
+  let c = ""; for (let i = 0; i < 13; i++) { const r = .5 + (i / 12) ** 1.15 * 7.3, y = (i + .5) * 7; c += i % 2 ? `<circle cx="7" cy="${y}" r="${r}"/>` : `<circle cx="0" cy="${y}" r="${r}"/><circle cx="14" cy="${y}" r="${r}"/>`; }
+  s.insertAdjacentHTML("afterbegin", `<svg class="edge doc" aria-hidden="true"><defs><pattern id="e${n}" width="14" height="91" patternUnits="userSpaceOnUse" fill="${C[s.dataset.edge]}">${c}</pattern></defs><rect width="100%" height="91" fill="url(#e${n})"/></svg>`);
+});
+</script>
+</body>
+</html>
