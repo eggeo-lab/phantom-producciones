@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Dictionary } from "@/i18n";
-import { asset } from "@/lib/env";
+import { asset, AUDIO_READY } from "@/lib/env";
 import { reducedMotion } from "@/lib/halftone";
 import { Arrow, Photo, PlayIcon } from "./ui";
 
@@ -62,7 +62,7 @@ export function Hero({ t }: { t: Dictionary }) {
             <a className="btn btn--flame" href="#contacto"><span>{h.cta}</span><Arrow /></a>
           </div>
         </div>
-        <a className="hero__star" href="#escucha"><span className="starburst" style={{ "--star": `url(${asset("/media/brand/star.webp")})` } as React.CSSProperties} /><PlayIcon state="play" /><span className="hero__star-text">{h.listen}</span></a>
+        <a className="hero__star" href="#escucha"><span className="starburst" style={{ "--star": `url(${asset("/media/brand/star.webp")})` } as React.CSSProperties} />{AUDIO_READY && <PlayIcon state="play" />}<span className="hero__star-text">{AUDIO_READY ? h.listen : h.compare}</span></a>
         <div className="hero__foot">
           <p className="hero__place">{h.place}</p>
           <p className="hero__who"><span>{h.shots[current]}</span>
