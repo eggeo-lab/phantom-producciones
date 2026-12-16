@@ -53,14 +53,15 @@ async function ink({ src, crop, width, ramp, gamma = 1, black = 0, white = 255, 
   return sharp(out, { raw: { width: info.width, height: info.height, channels: 3 } });
 }
 
-async function emit(img, name, widths, q = 52) {
+/** `big`: calidad de los anchos de 2000 px o más, donde el grano de la foto pesa y casi no se ve. */
+async function emit(img, name, widths, q = 52, big = q) {
   const buf = await img.png().toBuffer();
   const meta = await sharp(buf).metadata();
   for (const w of widths) {
     if (w > meta.width * 1.02) continue;
-    const r = sharp(buf).resize({ width: w });
-    await r.clone().avif({ quality: q, effort: 6 }).toFile(path.join(OUT, `photo/${name}-${w}.avif`));
-    await r.clone().webp({ quality: q + 22 }).toFile(path.join(OUT, `photo/${name}-${w}.webp`));
+    const r = sharp(buf).resize({ width: w }), k = w >= 2000 ? big : q;
+    await r.clone().avif({ quality: k, effort: 6 }).toFile(path.join(OUT, `photo/${name}-${w}.avif`));
+    await r.clone().webp({ quality: k + 22 }).toFile(path.join(OUT, `photo/${name}-${w}.webp`));
   }
   return { w: meta.width, h: meta.height };
 }
@@ -98,7 +99,7 @@ async function brand() {
 
 async function photos() {
   // Planos que se ven por el ojo de la máscara
-  await emit(await ink({ src: "Santiago 1.jpg", width: 2000, ramp: "blue", black: 14, white: 205, gamma: 0.95 }), "eye-santiago", [960, 1400, 2000]);
+  await emit(await ink({ src: "Santiago 1.jpg", width: 2000, ramp: "blue", black: 14, white: 205, gamma: 0.95 }), "eye-santiago", [960, 1400, 2000], 52, 44);
   await emit(await ink({ src: "Colo 3.jpeg", width: 2000, ramp: "blue", black: 10, white: 215, gamma: 0.85 }), "eye-colo", [960, 1400, 2000]);
   await emit(await ink({ src: "Joaquin 4_.jpeg", width: 960, ramp: "blue", black: 10, white: 225, gamma: 0.9 }), "eye-joaquin", [960]);
   // Retratos
