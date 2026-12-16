@@ -25,7 +25,7 @@ Navegadores: Chromium de escritorio, Chromium emulando un Pixel 7, WebKit emulan
 - **Audio:** nada suena ni se descarga sin una acción, A y B conservan la posición, suena un solo reproductor a la vez y la posición se controla con teclado.
 - **WhatsApp flotante:** número correcto, visible durante el recorrido, oculto en portada, contacto y pie, y sin superponerse con el mini reproductor.
 - **Sin audio:** si se retiran los extractos, el comparador avisa y mantiene las formas de onda. Esa variante se probó en local: 110 aprobadas, 0 fallidas.
-- **Formulario:** validación, modo de prueba sin envíos, y error de servicio sin falsa confirmación. La versión de producción se probó con Formspree simulado.
+- **Formulario:** validación, modo de prueba sin envíos, y error de servicio sin falsa confirmación. El envío real se probó con Formspree simulado.
 - **Accesibilidad:** axe con las reglas WCAG 2.2 AA, teclado, foco y movimiento reducido.
 - **SEO:** `noindex` en revisión. Canonical, hreflang, sitemap y datos estructurados en producción.
 
@@ -68,6 +68,6 @@ Rueda medida en Chromium, Firefox y WebKit de escritorio. La demora venía de su
 - Teléfonos físicos: iPhone y Android se emularon.
 - Prueba automática del volumen y del aviso de error de carga del audio.
 - Lectores de pantalla (VoiceOver, NVDA).
-- Envío real a Formspree: requiere avisar al cliente.
+- Llegada de una consulta real a la casilla de Phantom: la confirma el cliente.
 - Revisión visual completa a 768, 1024 y 1920 px. En esos anchos se revisó la portada y se midió el desborde.
 - Dominio definitivo y Cloudflare.
