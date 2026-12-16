@@ -27,7 +27,7 @@ Navegadores: Chromium de escritorio, Chromium emulando un Pixel 7, WebKit emulan
 - **Sin audio:** si se retiran los extractos, el comparador avisa y mantiene las formas de onda. Esa variante se probó en local: 110 aprobadas, 0 fallidas.
 - **Formulario:** validación, modo de prueba sin envíos, y error de servicio sin falsa confirmación. El envío real se probó con Formspree simulado.
 - **Accesibilidad:** axe con las reglas WCAG 2.2 AA, teclado, foco y movimiento reducido.
-- **SEO:** `noindex` en revisión. Canonical, hreflang, sitemap y datos estructurados en producción.
+- **SEO:** `noindex` en la compilación de prueba. Canonical, hreflang, sitemap y datos estructurados en producción.
 
 ## Lighthouse 13.8 sobre la URL publicada
 
@@ -38,7 +38,7 @@ Navegadores: Chromium de escritorio, Chromium emulando un Pixel 7, WebKit emulan
 | Inglés, móvil | 100 | 100 | 100 | 63 | 1,3 s | 70 ms | 0 |
 | Español, escritorio | 100 | 100 | 100 | 63 | 0,3 s | 0 ms | 0 |
 
-El SEO da 63 porque la versión de revisión bloquea la indexación a propósito. La compilación de producción, medida en local, dio 100. Son mediciones de laboratorio: no hay datos de usuarios reales.
+El SEO dio 63 porque la versión medida bloqueaba la indexación a propósito. La compilación de producción, medida en local, dio 100. Son mediciones de laboratorio: no hay datos de usuarios reales.
 
 ## Fluidez sobre la URL publicada
 

@@ -2,12 +2,12 @@
 
 El sitio es estático: `npm run build` genera `WEBSITE/out`, que se puede subir a cualquier servidor. Las variables de entorno definen qué versión se compila. El código es el mismo.
 
-| | Desarrollo | Publicada hoy | Con indexación |
+| | Desarrollo | Pruebas | Publicada |
 |---|---|---|---|
 | `NEXT_PUBLIC_SITE_ENV` | `development` | `staging` | `production` |
-| `NEXT_PUBLIC_SITE_URL` | `http://localhost:3000` | `https://phantomprod.com.ar` | `https://phantomprod.com.ar` |
-| `NEXT_PUBLIC_BASE_PATH` | vacío | vacío | vacío |
-| `NEXT_PUBLIC_FORM_MODE` | `test` | `live` | `live` |
+| `NEXT_PUBLIC_SITE_URL` | `http://localhost:3000` | `https://eggeo-lab.github.io/phantom-producciones` | `https://phantomprod.com.ar` |
+| `NEXT_PUBLIC_BASE_PATH` | vacío | `/phantom-producciones` | vacío |
+| `NEXT_PUBLIC_FORM_MODE` | `test` | `test` | `live` |
 | Indexación, canonical, hreflang, sitemap | No | No | Sí |
 | Analítica | No | No | Si hay `NEXT_PUBLIC_GA_ID` |
 
@@ -36,6 +36,8 @@ No hay registros de correo: las casillas `@phantomprod.com.ar` no existen. Si se
 
 ## Indexación
 
-Requiere aprobación explícita. Cambiar `NEXT_PUBLIC_SITE_ENV` a `production` en el mismo paso de `deploy.yml`: activa canonical, hreflang, sitemap, robots y datos estructurados. Agregar `NEXT_PUBLIC_GA_ID` y `NEXT_PUBLIC_GSC_VERIFICATION` solo si el cliente entrega los identificadores. Después, enviar el sitemap en Search Console y dar de baja la web anterior cuando la nueva esté estable.
+Activada el 16 de diciembre de 2026, con aprobación. `NEXT_PUBLIC_SITE_ENV: production` en `deploy.yml` enciende canonical, hreflang, sitemap, robots y datos estructurados. Para ocultar la web de los buscadores, volver a `staging`.
+
+Pendiente: enviar `https://phantomprod.com.ar/sitemap.xml` en Search Console, con la cuenta de Google de Phantom, y despublicar la web anterior de Framer, que sigue visible para los buscadores. Agregar `NEXT_PUBLIC_GSC_VERIFICATION` y `NEXT_PUBLIC_GA_ID` solo si el cliente entrega los identificadores.
 
 Si se activa Google Analytics, hay que sumar el consentimiento que corresponda y actualizar la página de privacidad.
