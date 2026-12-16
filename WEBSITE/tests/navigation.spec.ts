@@ -137,3 +137,12 @@ test("el crédito del pie lleva a la web de EGGEO", async ({ page }) => {
     await expect(credit).toHaveAttribute("target", "_blank");
   }
 });
+
+test("créditos de Lavanda Ámbar y packs sin rondas de revisión", async ({ page }) => {
+  for (const [lang, credit, rounds] of [["es", "Con la participación de Ismael Salguero y Gianna Degliantoni", /rondas/i], ["en", "With Ismael Salguero and Gianna Degliantoni", /rounds/i]] as const) {
+    await page.goto(`${lang}/`);
+    await expect(page.locator(".work").filter({ hasText: "Lavanda Ámbar" }).getByText(credit)).toHaveCount(2);
+    await expect(page.locator(".work").filter({ hasText: "Joaquin Mineti" }).getByText(credit)).toHaveCount(0);
+    await expect(page.locator("#servicios")).not.toContainText(rounds);
+  }
+});
