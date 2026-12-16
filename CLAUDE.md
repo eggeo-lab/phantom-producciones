@@ -17,7 +17,7 @@ Sitio bilingüe y sistema de diseño. El código vive en `WEBSITE/`; los origina
 - Canciones, enlaces y contacto: `src/data/site.ts`.
 - Audio: `src/lib/audio-engine.ts` es una única instancia. Todo reproductor pasa por ahí.
 - Trama de puntos: `src/lib/halftone.ts`. Siempre dibuja datos reales.
-- Animación: `src/components/Motion.tsx` lee atributos `data-lines`, `data-ink`, `data-wipe` y `data-clip`. No usar `once: true` en ScrollTrigger: rompe el refresco al cargar con ancla.
+- Animación: `src/components/Motion.tsx` lee atributos `data-lines`, `data-ink`, `data-wipe` y `data-clip`. No usar `once: true` en ScrollTrigger: rompe el refresco al cargar con ancla. No suavizar el scroll por código (Lenis y similares): agrega demora.
 - Entornos, SEO y rutas: `src/lib/env.ts` y `src/lib/seo.ts`. Usar `asset()` para todo archivo de `public/`.
 
 ## Antes de entregar

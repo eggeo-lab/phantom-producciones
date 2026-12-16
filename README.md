@@ -37,7 +37,7 @@ La primera vez, instalá los navegadores con `npx playwright install chromium we
 
 ## Tecnologías
 
-Next.js 16 (App Router, exportación estática), React 19, TypeScript, Tailwind CSS 4, GSAP con ScrollTrigger y SplitText, Lenis, Web Audio, Playwright, axe, ESLint y GitHub Actions.
+Next.js 16 (App Router, exportación estática), React 19, TypeScript, Tailwind CSS 4, GSAP con ScrollTrigger y SplitText, Web Audio, Playwright, axe, ESLint y GitHub Actions.
 
 ## Documentación
 
