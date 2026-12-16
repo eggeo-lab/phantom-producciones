@@ -43,7 +43,7 @@ export function Hero({ t }: { t: Dictionary }) {
         <div className="hero__photos">
           {SHOTS.map((s, i) => (
             <div key={s.id} className={`hero__photo hero__photo--${s.id}`} data-on={i === shot}>
-              {(i === 0 || ready) && <Photo name={`eye-${s.id}`} widths={[...s.widths]} ratio={[s.ratio[0], s.ratio[1]]} alt="" sizes="(max-width: 760px) 190vw, 110vw" eager={i === 0} />}
+              {(i === 0 || ready) && <Photo name={`eye-${s.id}`} widths={[...s.widths]} ratio={[s.ratio[0], s.ratio[1]]} alt="" sizes="(max-width: 760px) 130vw, 110vw" eager={i === 0} />}
             </div>
           ))}
         </div>

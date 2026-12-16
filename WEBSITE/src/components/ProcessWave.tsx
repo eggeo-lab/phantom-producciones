@@ -13,14 +13,18 @@ export function ProcessWave({ label }: { label: string }) {
     const cut = <T,>(x: T[]) => x.slice(100, 228);
     const mix = (v: "a" | "b") => cut(AUDIO.entendeme[v].rms.map((r, i) => r * 0.5 + AUDIO.entendeme[v].peak[i] * 0.5));
     const a = mix("a"), b = mix("b"), ta = cut(AUDIO.entendeme.a.bands), tb = cut(AUDIO.entendeme.b.bands), bands = ta[0].length;
-    let raf = 0, visible = false;
+    let raf = 0, visible = false, drawn = "", fit: { n: number; A: Float32Array; B: Float32Array; TA: Float32Array; TB: Float32Array } | null = null;
     const frame = () => {
       raf = 0;
       const { ctx, width, height } = fitCanvas(canvas);
       const box = section.getBoundingClientRect();
       const p = Math.min(1, Math.max(0, (window.innerHeight * 0.55 - box.top) / (box.height - window.innerHeight * 0.55)));
       const pitch = width < 520 ? 8 : 11, n = Math.ceil(width / pitch);
-      const A = resample(a, n), B = resample(b, n), TA = resampleBands(ta, n), TB = resampleBands(tb, n), amps = new Float32Array(n), tone = new Float32Array(n * bands);
+      const now = `${canvas.width}x${canvas.height}:${p.toFixed(4)}`;
+      if (now === drawn) return;
+      drawn = now;
+      if (fit?.n !== n) fit = { n, A: resample(a, n), B: resample(b, n), TA: resampleBands(ta, n), TB: resampleBands(tb, n) };
+      const { A, B, TA, TB } = fit, amps = new Float32Array(n), tone = new Float32Array(n * bands);
       for (let i = 0; i < n; i++) {
         const k = Math.min(1, Math.max(0, p * 1.5 - (i / n) * 0.5)); // avanza de izquierda a derecha
         amps[i] = A[i] * 0.42 * (1 - k) + Math.min(1, B[i] * 1.15) * k;

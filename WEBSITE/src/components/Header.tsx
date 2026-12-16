@@ -19,9 +19,9 @@ export function Header({ t, lang }: { t: Dictionary; lang: Locale }) {
     const read = () => {
       raf = 0;
       const y = window.scrollY, limit = window.innerHeight * 0.9;
-      if (y < limit) setState("top");
-      else if (Math.abs(y - last) > 6) setState(y < last ? "bar" : "hidden");
-      last = y;
+      if (y < limit) { setState("top"); last = y; }
+      // `last` solo avanza al superar el umbral: así también cuenta un scroll lento.
+      else if (Math.abs(y - last) > 6) { setState(y < last ? "bar" : "hidden"); last = y; }
     };
     const on = () => { if (!raf) raf = requestAnimationFrame(read); };
     on();
@@ -49,7 +49,7 @@ export function Header({ t, lang }: { t: Dictionary; lang: Locale }) {
         <button ref={opener} type="button" className="hdr__menu" onClick={show} aria-haspopup="dialog" aria-expanded={open} aria-label={t.a11y.openMenu}>{t.nav.menu}</button>
       </header>
 
-      <dialog ref={menu} className="menu" aria-label={t.a11y.nav} onClose={closed} data-lenis-prevent>
+      <dialog ref={menu} className="menu" aria-label={t.a11y.nav} onClose={closed}>
         <div className="menu__top">
           <LangSwitch lang={lang} label={t.a11y.language} />
           <button type="button" className="hdr__menu" onClick={hide} aria-label={t.a11y.closeMenu}>{t.nav.close}</button>

@@ -30,7 +30,7 @@ export function HalftonePhoto({ src, alt, ratio, className }: { src: string; alt
       raf = 0;
       if (!lum) return;
       const dt = last ? Math.min(0.05, (t - last) / 1000) : 0.016; last = t;
-      if (visible && reveal < 1) reveal = Math.min(1, reveal + dt / 1.5);
+      if (visible && reveal < 1) reveal = Math.min(1, reveal + dt / 0.9);
       light.on += (light.goal - light.on) * 0.1;
       const { ctx, width, height } = fitCanvas(canvas);
       ctx.clearRect(0, 0, width, height);
@@ -53,7 +53,7 @@ export function HalftonePhoto({ src, alt, ratio, className }: { src: string; alt
       if (visible && (reveal < 1 || Math.abs(light.goal - light.on) > 0.01)) raf = requestAnimationFrame(frame); else last = 0;
     };
     const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
-    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) { if (!img.src) img.src = asset(src); kick(); } }, { rootMargin: "0px 0px -12% 0px" });
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) { if (!img.src) img.src = asset(src); kick(); } }, { rootMargin: "0px 0px -5% 0px" });
     io.observe(canvas);
     const ro = new ResizeObserver(kick); ro.observe(canvas);
     const move = (e: PointerEvent) => { if (e.pointerType !== "mouse") return; const b = canvas.getBoundingClientRect(); light.x = e.clientX - b.left; light.y = e.clientY - b.top; light.goal = 1; kick(); };
