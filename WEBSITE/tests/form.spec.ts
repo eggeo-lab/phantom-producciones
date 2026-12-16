@@ -1,6 +1,9 @@
 import type { Page } from "@playwright/test";
 import { expect, hit, jump, test } from "./helpers";
 
+/** La web publicada envía de verdad: ahí el modo de prueba no existe y Formspree se simula. */
+const PUBLISHED = !!process.env.SITE_URL;
+
 const fill = async (page: Page) => {
   await page.locator("#f-name").fill("Prueba automática");
   await page.locator("#f-email").fill("prueba@example.com");
@@ -34,6 +37,7 @@ test("valida, marca los campos y lleva el foco al primero", async ({ page }) => 
 });
 
 test("modo de prueba: avisa, completa y no envía nada", async ({ page }) => {
+  test.skip(PUBLISHED, "solo en la compilación de prueba");
   await page.goto("es/");
   await page.waitForLoadState("networkidle");
   await expect(page.locator(".form__test")).toContainText("Modo de prueba");
@@ -46,6 +50,7 @@ test("modo de prueba: avisa, completa y no envía nada", async ({ page }) => {
 
 for (const [kind, text] of [["error", "No pudimos enviar"], ["offline", "No hay conexión"]])
   test(`estado de error (${kind}) sin perder los datos`, async ({ page }) => {
+    test.skip(PUBLISHED, "solo en la compilación de prueba");
     await page.goto(`es/?formtest=${kind}`);
     await page.waitForLoadState("networkidle");
     await fill(page);
@@ -53,3 +58,17 @@ for (const [kind, text] of [["error", "No pudimos enviar"], ["offline", "No hay 
     await expect(page.locator(".form__alert")).toContainText(text);
     await expect(page.locator("#f-message")).toHaveValue("Mensaje de prueba local.");
   });
+
+test("web publicada: arma el envío real y confirma (Formspree simulado)", async ({ page }) => {
+  test.skip(!PUBLISHED, "solo contra la web publicada");
+  let body = "";
+  await page.route("https://formspree.io/f/xzeggqvq", async (r) => { body = r.request().postData() ?? ""; await r.fulfill({ status: 200, json: { ok: true }, headers: { "access-control-allow-origin": "*" } }); });
+  await page.goto("es/?pack=swan");
+  await page.waitForLoadState("networkidle");
+  await expect(page.locator(".form__test")).toHaveCount(0);
+  await fill(page);
+  await page.waitForTimeout(3100);
+  await hit(page.locator("#formulario button[type=submit]"));
+  await expect(page.locator(".form--done h3")).toHaveText("Ya la estamos escuchando.");
+  expect(body).toContain("prueba@example.com");
+});
