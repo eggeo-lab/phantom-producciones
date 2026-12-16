@@ -1,6 +1,7 @@
 /**
  * Compila las dos variantes que prueban los tests: staging (out/, bajo subdirectorio, como GitHub Pages)
- * y producción (out-production/, en la raíz, con el formulario real). Ninguna se publica desde acá.
+ * y producción (out-production/, en la raíz, con el formulario real). Ninguna se publica: la versión
+ * publicada se compila en .github/workflows/deploy.yml.
  */
 import { execSync } from "node:child_process";
 import { rm, rename } from "node:fs/promises";
