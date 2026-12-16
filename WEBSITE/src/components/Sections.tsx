@@ -1,4 +1,4 @@
-import { CONTACT, TRACKS, type PackId } from "@/data/site";
+import { CONTACT, STUDIO, TRACKS, type PackId } from "@/data/site";
 import type { Dictionary, Locale, SectionId } from "@/i18n";
 import { BASE_PATH } from "@/lib/env";
 import { Excerpt } from "./Excerpt";
@@ -169,7 +169,7 @@ export function Footer({ t, lang, paths }: P & { lang: Locale; paths?: Record<Lo
         <div className="foot__end">
           <p>© {new Date().getFullYear()} {t.footer.rights}</p>
           <a href={`${BASE_PATH}/${lang}/${t.privacy.slug}/`}>{t.footer.privacy}</a>
-          <p>{t.footer.credit} EGGEO</p>
+          <a href={STUDIO.url} target="_blank" rel="noopener">{t.footer.credit} {STUDIO.name}<span className="sr-only"> ({t.a11y.newTab})</span></a>
           <LangSwitch lang={lang} label={t.a11y.language} paths={paths} />
         </div>
       </div>
