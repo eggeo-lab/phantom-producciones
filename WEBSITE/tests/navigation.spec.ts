@@ -103,3 +103,28 @@ test("staging no se indexa ni se declara definitivo", async ({ page, baseURL }) 
     expect(html, path).not.toContain("googletagmanager");
   }
 });
+
+test("el menú superior vuelve aunque se suba despacio", async ({ page }) => {
+  await page.goto("es/");
+  await page.waitForLoadState("networkidle");
+  await jump(page, "#servicios", 200);
+  await expect(page.locator("header.hdr")).toHaveAttribute("data-state", "hidden");
+  await page.evaluate(async () => { for (let i = 0; i < 20; i++) { window.scrollBy({ top: -2, behavior: "instant" }); await new Promise(requestAnimationFrame); } });
+  await expect(page.locator("header.hdr")).toHaveAttribute("data-state", "bar");
+});
+
+test("la página responde a la rueda sin demora", async ({ page, isMobile, browserName }) => {
+  test.skip(isMobile || browserName === "webkit", "rueda de mouse");
+  await page.goto("es/");
+  await page.waitForTimeout(1500);
+  await page.mouse.move(400, 400);
+  const took = page.evaluate(() => new Promise<number>((ok) => {
+    let t0 = 0; const y0 = scrollY;
+    addEventListener("wheel", () => { t0 ||= performance.now(); }, { passive: true });
+    const look = () => { if (t0 && scrollY - y0 > 270) ok(performance.now() - t0); else requestAnimationFrame(look); };
+    requestAnimationFrame(look);
+  }));
+  await page.waitForTimeout(150);
+  await page.mouse.wheel(0, 300);
+  expect(await took).toBeLessThan(150);
+});

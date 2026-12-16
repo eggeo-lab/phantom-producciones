@@ -15,7 +15,7 @@ for (const [lang, name] of [["es", "Escribinos por WhatsApp"], ["en", "Message u
     await expect(wa).toHaveAccessibleName(new RegExp(`^${name}`));
     await jump(page, "#contacto");
     await expect(wa).toBeHidden();
-    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
     await expect(wa).toBeHidden();
   });
 

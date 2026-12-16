@@ -16,12 +16,12 @@ export { expect };
 
 export async function scrollThrough(page: Page) {
   const h = await page.evaluate(() => document.documentElement.scrollHeight), step = (page.viewportSize()?.height ?? 800) * 0.8;
-  for (let y = 0; y <= h; y += step) { await page.evaluate((t) => window.scrollTo(0, t), y); await page.waitForTimeout(90); }
+  for (let y = 0; y <= h; y += step) { await page.evaluate((t) => window.scrollTo({ top: t, behavior: "instant" }), y); await page.waitForTimeout(90); }
 }
 
 /** Lleva una sección a la vista sin animación. */
 export async function jump(page: Page, selector: string, offset = 0) {
-  await page.evaluate(([s, o]) => window.scrollTo(0, document.querySelector(s as string)!.getBoundingClientRect().top + scrollY + (o as number)), [selector, offset] as const);
+  await page.evaluate(([s, o]) => window.scrollTo({ top: document.querySelector(s as string)!.getBoundingClientRect().top + scrollY + (o as number), behavior: "instant" }), [selector, offset] as const);
   await page.waitForTimeout(350);
 }
 
