@@ -10,9 +10,7 @@
   section { position: relative; }
   @media (hover: none) { a, button, input, label { -webkit-tap-highlight-color: transparent; } }
 }
-html.lenis, html.lenis body { height: auto; }
-.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
-.lenis.lenis-stopped { overflow: clip; }
+html.motion { scroll-behavior: smooth; } /* solo afecta a los enlaces internos */
 
 @layer components {
   .wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--gut); }

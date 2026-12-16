@@ -128,3 +128,12 @@
 .faq details::details-content { height: 0; overflow: clip; transition: height var(--t-mid) var(--ease-out), content-visibility var(--t-mid) allow-discrete; }
 .faq details[open]::details-content { height: auto; }
 @media (max-width: 47.5rem) { .faq__grid { grid-template-columns: 1fr; } .faq__grid .h2 { position: static; } }
+
+/* Láminas y retratos se desplazan apenas al pasar. Lo resuelve el navegador, sin JavaScript. */
+@media (min-width: 47.5625rem) {
+  @supports (animation-timeline: view()) {
+    .motion .work:nth-child(even), .motion .person--joaquin { --drift: 70px; animation: drift linear both; animation-timeline: view(); }
+    .motion .person--joaquin { --drift: 90px; }
+  }
+}
+@keyframes drift { from { transform: translateY(var(--drift)); } to { transform: translateY(calc(var(--drift) * -1)); } }
