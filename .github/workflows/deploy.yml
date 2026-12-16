@@ -45,13 +45,14 @@ jobs:
           npx playwright install --with-deps chromium
           npx playwright test --project=chromium --project=android --project=production
 
-      # La versión que se publica. El formulario envía consultas reales a la casilla de Phantom.
+      # La versión que se publica en phantomprod.com.ar. El formulario envía consultas reales a la casilla de Phantom.
+      # staging = fuera de los buscadores. Para indexar, pasar a production con aprobación explícita.
       - name: Compilar la versión publicada
         run: npm run build
         env:
           NEXT_PUBLIC_SITE_ENV: staging
-          NEXT_PUBLIC_SITE_URL: https://eggeo-lab.github.io/phantom-producciones
-          NEXT_PUBLIC_BASE_PATH: /phantom-producciones
+          NEXT_PUBLIC_SITE_URL: https://phantomprod.com.ar
+          NEXT_PUBLIC_BASE_PATH: ""
           NEXT_PUBLIC_FORM_MODE: live
 
       - uses: actions/configure-pages@v6
