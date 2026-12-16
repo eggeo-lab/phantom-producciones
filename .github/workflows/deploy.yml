@@ -36,14 +36,23 @@ jobs:
           npm run typecheck
           npm run lint
 
-      # out/ = esta URL de revisión. out-production/ se compila solo para probarla: no se publica.
-      - name: Compilar staging y producción
+      # Estas dos compilaciones son solo para las pruebas: no se publican.
+      - name: Compilar las variantes de prueba
         run: npm run test:build
 
       - name: Pruebas en Chromium
         run: |
           npx playwright install --with-deps chromium
           npx playwright test --project=chromium --project=android --project=production
+
+      # La versión que se publica. El formulario envía consultas reales a la casilla de Phantom.
+      - name: Compilar la versión publicada
+        run: npm run build
+        env:
+          NEXT_PUBLIC_SITE_ENV: staging
+          NEXT_PUBLIC_SITE_URL: https://eggeo-lab.github.io/phantom-producciones
+          NEXT_PUBLIC_BASE_PATH: /phantom-producciones
+          NEXT_PUBLIC_FORM_MODE: live
 
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
