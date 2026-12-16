@@ -5,8 +5,8 @@ export const IS_PRODUCTION = SITE_ENV === "production";
 export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
 
-/** El formulario envía consultas reales únicamente con las dos llaves puestas. */
-export const FORM_LIVE = IS_PRODUCTION && process.env.NEXT_PUBLIC_FORM_MODE === "live";
+/** El formulario envía consultas reales solo si la web publicada se compila con NEXT_PUBLIC_FORM_MODE=live. En desarrollo, nunca. */
+export const FORM_LIVE = SITE_ENV !== "development" && process.env.NEXT_PUBLIC_FORM_MODE === "live";
 export const FORMSPREE_ENDPOINT = "https://formspree.io/f/xzeggqvq";
 
 export const GA_ID = IS_PRODUCTION ? (process.env.NEXT_PUBLIC_GA_ID ?? "") : "";
