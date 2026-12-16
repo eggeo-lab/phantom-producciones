@@ -65,6 +65,8 @@ Solo fotos reales. Tres tratamientos en `scripts/build-images.mjs`: **azul** (du
 | `ease-out` | `cubic-bezier(0.16, 1, 0.3, 1)` | Entradas |
 | `ease-in-out` | `cubic-bezier(0.83, 0, 0.17, 1)` | Párpados, menú, cambios de plano |
 
+El scroll es siempre el del navegador, sin suavizado por código. Lo atado al scroll lo sigue sin retraso y ninguna entrada pasa de 1 segundo. El botón principal se puede usar al segundo de abrir la página.
+
 Con `prefers-reduced-motion` no se descarga GSAP, el hero ocupa una pantalla y todo aparece en su estado final.
 
 ## Usarlo fuera de la web
