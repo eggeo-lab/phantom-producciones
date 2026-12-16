@@ -7,6 +7,9 @@ export const CONTACT = {
   city: "Córdoba",
 } as const;
 
+/** Crédito de diseño y desarrollo en el pie. */
+export const STUDIO = { name: "EGGEO", url: "https://www.eggeo.com.ar/" } as const;
+
 export type PackId = "winslow" | "swan" | "phantom" | "custom";
 
 export type TrackSlug = "si-me-das-a-elegir" | "esperandote" | "en-la-ciudad" | "entendeme";
