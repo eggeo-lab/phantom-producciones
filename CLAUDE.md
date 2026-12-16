@@ -7,8 +7,8 @@ Sitio bilingüe y sistema de diseño. El código vive en `WEBSITE/`; los origina
 - El logo no se altera. Sobre fondos oscuros va siempre sobre papel.
 - No inventar testimonios, artistas, precios, métricas, equipamiento ni servicios. Los textos salen de los documentos del cliente y de su web anterior.
 - Nada de WAV, masters ni documentos del cliente en el repositorio. Solo se publican los extractos autorizados de `WEBSITE/public/media/audio`. Sin ellos, `AUDIO_READY` es falso y el comparador avisa.
-- El formulario real solo funciona con `NEXT_PUBLIC_SITE_ENV=production` y `NEXT_PUBLIC_FORM_MODE=live`. No enviar pruebas al cliente: los tests simulan Formspree.
-- No conectar `phantomprod.com.ar`, no tocar DNS y no activar indexación sin aprobación explícita del cliente.
+- El formulario de la web publicada es real (`NEXT_PUBLIC_FORM_MODE=live`, activado el 16 de diciembre de 2026). En desarrollo y en los tests no envía nada. No enviar pruebas al cliente: los tests simulan Formspree.
+- `phantomprod.com.ar`: conexión pedida por EGGEO el 16 de diciembre de 2026, pasos en `DOCUMENTATION/DEPLOYMENT.md`. No activar indexación sin aprobación explícita.
 
 ## Dónde está cada cosa
 
