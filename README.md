@@ -2,7 +2,7 @@
 
 Sitio web bilingüe (español e inglés) y sistema de diseño de Phantom Producciones, productora musical de Córdoba, Argentina. Diseño y desarrollo: EGGEO.
 
-Esta es una **versión de revisión**. No se indexa ni mide visitas. El formulario envía consultas reales a Phantom.
+Publicado en <https://phantomprod.com.ar>. Todavía no se indexa en buscadores ni mide visitas. El formulario envía consultas reales a Phantom.
 
 ## Empezar
 
