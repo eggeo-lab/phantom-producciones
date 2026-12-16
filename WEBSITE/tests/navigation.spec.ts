@@ -128,3 +128,12 @@ test("la página responde a la rueda sin demora", async ({ page, isMobile, brows
   await page.mouse.wheel(0, 300);
   expect(await took).toBeLessThan(150);
 });
+
+test("el crédito del pie lleva a la web de EGGEO", async ({ page }) => {
+  for (const [path, name] of [["es/", "Diseño y desarrollo: EGGEO"], ["en/", "Design and development: EGGEO"], ["es/privacidad/", "Diseño y desarrollo: EGGEO"]]) {
+    await page.goto(path);
+    const credit = page.locator(".foot__end a[href='https://www.eggeo.com.ar/']");
+    await expect(credit).toHaveAccessibleName(new RegExp(`^${name}`));
+    await expect(credit).toHaveAttribute("target", "_blank");
+  }
+});
