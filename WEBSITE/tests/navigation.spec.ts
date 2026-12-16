@@ -96,6 +96,7 @@ test("404 y privacidad", async ({ page }) => {
 });
 
 test("staging no se indexa ni se declara definitivo", async ({ page, baseURL }) => {
+  test.skip(!!process.env.SITE_URL, "la web publicada sí se indexa");
   for (const path of ["./", "es/", "en/", "es/privacidad/"]) {
     const html = await (await page.request.get(new URL(path, baseURL).href)).text();
     expect(html, path).toMatch(/<meta name="robots" content="noindex, nofollow/);
@@ -145,4 +146,17 @@ test("créditos de Lavanda Ámbar y packs sin rondas de revisión", async ({ pag
     await expect(page.locator(".work").filter({ hasText: "Joaquin Mineti" }).getByText(credit)).toHaveCount(0);
     await expect(page.locator("#servicios")).not.toContainText(rounds);
   }
+});
+
+test("la web publicada se indexa con el dominio definitivo", async ({ page, baseURL }) => {
+  test.skip(!process.env.SITE_URL, "solo contra la web publicada");
+  const get = async (path: string) => (await page.request.get(new URL(path, baseURL).href)).text();
+  for (const path of ["es/", "en/", "es/privacidad/", "en/privacy/"]) {
+    const html = await get(path);
+    expect(html, path).toMatch(/<meta name="robots" content="index, follow"/);
+    expect(html, path).toContain(`<link rel="canonical" href="https://phantomprod.com.ar/${path}"`);
+    expect(await get("sitemap.xml")).toContain(`<loc>https://phantomprod.com.ar/${path}</loc>`);
+  }
+  expect(await get("./")).not.toContain("noindex");
+  expect(await get("robots.txt")).toContain("Sitemap: https://phantomprod.com.ar/sitemap.xml");
 });
