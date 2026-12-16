@@ -22,14 +22,19 @@ export interface Track {
   album?: string;
   year: number;
   spotify: string;
+  /** personas que el cliente pidió nombrar en la producción */
+  guests?: string[];
   /** tinta y fondo de la lámina */
   ink: [ink: string, ground: string];
 }
 
+/** Nombres indicados por el cliente el 16 de diciembre de 2026. */
+const LAVANDA = ["Ismael Salguero", "Gianna Degliantoni"];
+
 /** Títulos, artistas, álbum y año verificados en Spotify. */
 export const TRACKS: Track[] = [
   { slug: "si-me-das-a-elegir", title: "Si me das a elegir", artist: "Joaquin Mineti", year: 2026, spotify: "https://open.spotify.com/track/1jGJxxnaxvssioDIXMsNdN", ink: ["#000000", "#fe4101"] },
-  { slug: "en-la-ciudad", title: "En la ciudad", artist: "Lavanda Ámbar", album: "Tiempos Lentos", year: 2025, spotify: "https://open.spotify.com/track/3VimY5K9R0rhSKm40hWEMe", ink: ["#f4f3ef", "#275a93"] },
+  { slug: "en-la-ciudad", title: "En la ciudad", artist: "Lavanda Ámbar", album: "Tiempos Lentos", year: 2025, spotify: "https://open.spotify.com/track/3VimY5K9R0rhSKm40hWEMe", guests: LAVANDA, ink: ["#f4f3ef", "#275a93"] },
   { slug: "esperandote", title: "Esperándote", artist: "Joaquin Mineti", year: 2026, spotify: "https://open.spotify.com/track/04RWC2aZS9MQoMPxlYEUdc", ink: ["#f4f3ef", "#ac281c"] },
-  { slug: "entendeme", title: "Entendeme", artist: "Lavanda Ámbar", album: "Tiempos Lentos", year: 2025, spotify: "https://open.spotify.com/track/7nquERTytUy2Lnord2luH5", ink: ["#000000", "#3f88bb"] },
+  { slug: "entendeme", title: "Entendeme", artist: "Lavanda Ámbar", album: "Tiempos Lentos", year: 2025, spotify: "https://open.spotify.com/track/7nquERTytUy2Lnord2luH5", guests: LAVANDA, ink: ["#000000", "#3f88bb"] },
 ];
