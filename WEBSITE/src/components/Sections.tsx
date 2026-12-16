@@ -39,7 +39,7 @@ export function Works({ t }: P) {
             <li key={x.slug} className="work">
               <div className="work__print" data-wipe><Print slug={x.slug} ink={x.ink[0]} ground={x.ink[1]} /><Excerpt slug={x.slug} title={x.title} play={w.excerpt} stop={w.stop} loading={t.listen.loading} /></div>
               <h3>{x.title}</h3>
-              <p className="work__meta"><b>{x.artist}</b><span>{x.album ? <><cite>{x.album}</cite>, {x.year}</> : x.year}</span><span>{w.credit}</span></p>
+              <p className="work__meta"><b>{x.artist}</b><span>{x.album ? <><cite>{x.album}</cite>, {x.year}</> : x.year}</span><span>{w.credit}</span>{x.guests && <span>{w.guests} {x.guests.join(` ${w.and} `)}</span>}</p>
               <Out href={x.spotify} label={t.a11y.newTab}>{w.spotify}</Out>
             </li>
           ))}
